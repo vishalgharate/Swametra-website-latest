@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #020b2d;
+  --color-navy-card: #06184a;
+  --color-brand-blue: #0b5cff;
+  --color-brand-orange: #ff8a00;
+  --color-soft: #c7d2f0;
+
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    @apply bg-navy font-sans text-white antialiased;
+    overflow-x: clip;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@utility btn-orange {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition duration-300;
+  background: linear-gradient(90deg, #ff7a00, #ff9d0a);
+  box-shadow: 0 6px 20px rgb(255 138 0 / 0.35);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgb(255 138 0 / 0.5);
+  }
+}
+
+@utility btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:border-brand-orange hover:text-brand-orange;
+}
+
+@utility card-glow {
+  @apply rounded-xl border border-brand-blue/40 transition duration-300;
+  background: linear-gradient(150deg, #0a2468 0%, #06184a 55%, #04103a 100%);
+  box-shadow: inset 0 0 24px rgb(11 92 255 / 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
