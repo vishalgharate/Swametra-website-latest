@@ -35,14 +35,14 @@ export default function Logo({ large = false }) {
 
       {/* Sirf mobile/tablet header: S mark aur naam side by side */}
       {!large && (
-        <span className="hidden h-14 items-center gap-1.5 rounded-xl bg-[#f7f7f7] px-2 [header_&]:max-[899px]:flex">
+        <span className="absolute left-1/2 top-1/2 hidden h-11! -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-lg bg-[#f7f7f7] px-2 [header_&]:max-[899px]:flex">
           <Crop
-            className="aspect-[402/390] h-12"
+            className="aspect-[402/390] h-9"
             imgClassName="left-[-95.27%] top-[-8.97%] w-[281.09%]"
           />
           <Crop
             alt={ALT}
-            className="aspect-[813/170] h-9 max-[359px]:h-8"
+            className="aspect-[813/170] h-7"
             imgClassName="left-[-20.3%] top-[-252.94%] w-[138.99%]"
           />
         </span>
