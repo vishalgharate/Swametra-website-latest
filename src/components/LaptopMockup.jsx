@@ -13,7 +13,7 @@ export default function LaptopMockup() {
     <div className="relative grid grid-cols-2 gap-3 sm:block sm:h-80">
       <div className="col-span-2 mx-auto w-full max-w-80 px-5 sm:absolute sm:inset-x-0 sm:top-14">
         <div className="rounded-t-xl border-4 border-slate-300 bg-white p-1">
-          <div className="flex aspect-[16/10] items-center justify-center rounded bg-gradient-to-br from-navy to-navy-card">
+           <div className="flex aspect-[16/10] items-center justify-center rounded bg-[#f7f7f7]">
             <Logo large />
           </div>
         </div>
