@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "./Logo";
@@ -14,6 +14,20 @@ export default function Navbar({ onOpenEnquiry, onOpenService }) {
     setDropdown(false);
   };
 
+  // Mobile menu khula ho aur page scroll ho, to menu band
+  useEffect(() => {
+    if (!open) return;
+    const startY = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 10) {
+        setOpen(false);
+        setDropdown(false);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
+
   const linkClass = (active) =>
     `border-b-2 py-1 text-sm font-medium transition hover:text-brand-orange ${
       active ? "border-brand-orange text-white" : "border-transparent text-soft"
@@ -26,12 +40,12 @@ export default function Navbar({ onOpenEnquiry, onOpenService }) {
           <Logo />
         </Link>
 
-        <button className="xl:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
+        <button className="xl:hidden" onClick={() => { setOpen(!open); setDropdown(false); }} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X /> : <Menu />}
         </button>
 
         <div
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-[72px] max-h-[calc(100dvh-72px)] flex-col items-start gap-4 overflow-y-auto border-b border-white/10 bg-navy p-5 xl:static xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-5 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0`}
+          className={`${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"} flex transition-all duration-300 xl:visible xl:translate-y-0 xl:opacity-100 xl:transition-none absolute inset-x-0 top-[72px] max-h-[calc(100dvh-72px)] flex-col items-start gap-4 overflow-y-auto overscroll-contain border-b border-white/10 bg-navy p-5 xl:static xl:flex xl:max-h-none xl:flex-row xl:items-center xl:gap-5 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0`}
         >
           <Link to="/#home" onClick={closeAll} className={linkClass(pathname === "/" && hash !== "#about" && hash !== "#contact")}>Home</Link>
           <Link to="/#about" onClick={closeAll} className={linkClass(pathname === "/about" || hash === "#about")}>About</Link>
