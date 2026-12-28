@@ -1,16 +1,52 @@
 // Original logo file badli nahi gayi. CSS sirf aas-paas ki khali jagah chhupata hai.
-export default function Logo({ large = false }) {
+const SRC = "/images/swametra-logo.png";
+const ALT = "Swametra Technologies - Build, Automate, Transform";
+
+// Original image ka ek hissa dikhata hai
+function Crop({ className, imgClassName, alt = "" }) {
   return (
-    <span
-      className={`relative block aspect-[829/643] shrink-0 overflow-hidden rounded-lg bg-[#f7f7f7] ${large ? "h-32 sm:h-36" : "h-16"}`}
-    >
+    <span className={`relative block shrink-0 overflow-hidden ${className}`}>
       <img
-        src="/images/swametra-logo.png"
-        alt="Swametra Technologies - Build, Automate, Transform"
+        src={SRC}
+        alt={alt}
         width="1130"
         height="755"
-        className="absolute left-[-18.82%] top-[-3.89%] h-auto w-[136.31%] max-w-none"
+        className={`absolute h-auto max-w-none ${imgClassName}`}
       />
     </span>
+  );
+}
+
+export default function Logo({ large = false }) {
+  return (
+    <>
+      {/* Laptop, footer aur desktop header: pehle jaisa logo */}
+      <span
+        className={`relative block aspect-[829/643] shrink-0 overflow-hidden rounded-lg bg-[#f7f7f7] ${large ? "h-32 sm:h-36" : "h-16 [header_&]:max-[899px]:hidden"}`}
+      >
+        <img
+          src={SRC}
+          alt={ALT}
+          width="1130"
+          height="755"
+          className="absolute left-[-18.82%] top-[-3.89%] h-auto w-[136.31%] max-w-none"
+        />
+      </span>
+
+      {/* Sirf mobile/tablet header: S mark aur naam side by side */}
+      {!large && (
+        <span className="hidden h-14 items-center gap-1.5 rounded-xl bg-[#f7f7f7] px-2 [header_&]:max-[899px]:flex">
+          <Crop
+            className="aspect-[402/390] h-12"
+            imgClassName="left-[-95.27%] top-[-8.97%] w-[281.09%]"
+          />
+          <Crop
+            alt={ALT}
+            className="aspect-[813/170] h-9 max-[359px]:h-8"
+            imgClassName="left-[-20.3%] top-[-252.94%] w-[138.99%]"
+          />
+        </span>
+      )}
+    </>
   );
 }
