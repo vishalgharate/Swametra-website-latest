@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check } from "lucide-react";
 import DashboardMockup from "../components/DashboardMockup";
+import ProjectScene from "../components/ProjectScene";
 import { getProjectById } from "../data/projects";
 
 export default function ProjectDetailsPage({ onOpenEnquiry }) {
@@ -9,16 +10,30 @@ export default function ProjectDetailsPage({ onOpenEnquiry }) {
 
   return (
     <main className="container-x py-6">
-      <Link to="/portfolio" className="btn-outline"><ArrowLeft size={16} /> Back to Portfolio</Link>
+      <div className="relative isolate overflow-hidden rounded-2xl border border-brand-blue/40 bg-gradient-to-br from-navy via-navy-card to-[#0a2d8f] p-4 sm:p-6">
+        <ProjectScene type={project.scene} image={project.banner} className="right-0 top-0 -z-10 h-full w-full lg:w-3/4" />
 
-      <div className="mt-5 grid items-center gap-6 lg:grid-cols-2">
-        <div>
-          <span className="rounded-full bg-brand-blue/30 px-3 py-1 text-xs">{project.category}</span>
-          <h1 className="mt-3 text-2xl font-bold sm:text-3xl">{project.title}</h1>
-          <p className="mt-3 text-sm text-soft">{project.overview}</p>
-          <button className="btn-orange mt-4" onClick={() => onOpenEnquiry("start", "ERP / SaaS Development")}>Discuss a Similar Project</button>
+        <Link to="/portfolio" className="btn-outline"><ArrowLeft size={16} /> Back to Portfolio</Link>
+
+        <div className="mt-5 grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div>
+            <span className="rounded-full bg-brand-blue px-3 py-1 text-xs font-semibold">{project.category}</span>
+            <h1 className="mt-3 text-3xl font-bold sm:text-5xl">
+              {project.shortName} <span className="text-brand-orange">ERP</span>
+            </h1>
+            <p className="mt-2 text-lg font-semibold leading-snug sm:text-xl">{project.subtitle}</p>
+            <p className="mt-3 text-sm text-soft">{project.overview}</p>
+            <button className="btn-orange mt-4" onClick={() => onOpenEnquiry("start", "ERP / SaaS Development")}>Discuss a Similar Project</button>
+          </div>
+
+          {/* Laptop */}
+          <div className="mx-auto w-full max-w-lg px-3">
+            <div className="rounded-t-xl border-[6px] border-slate-800 bg-slate-800">
+              <div className="aspect-[16/10] overflow-hidden rounded"><DashboardMockup project={project} /></div>
+            </div>
+            <div className="-mx-3 h-3 rounded-b-2xl bg-gradient-to-b from-slate-200 to-slate-500" />
+          </div>
         </div>
-        <div className="card-glow h-56 overflow-hidden sm:h-64"><DashboardMockup project={project} /></div>
       </div>
 
       {project.screenshots.length > 0 && (
