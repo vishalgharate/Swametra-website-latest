@@ -2,27 +2,12 @@
 const SRC = "/images/swametra-logo.png";
 const ALT = "Swametra Technologies - Build, Automate, Transform";
 
-// Original image ka ek hissa dikhata hai
-function Crop({ className, imgClassName, alt = "" }) {
-  return (
-    <span className={`relative block shrink-0 overflow-hidden ${className}`}>
-      <img
-        src={SRC}
-        alt={alt}
-        width="1130"
-        height="755"
-        className={`absolute h-auto max-w-none ${imgClassName}`}
-      />
-    </span>
-  );
-}
-
 export default function Logo({ large = false }) {
   return (
     <>
-      {/* Laptop mockup, footer aur 900-1023px header: pehle jaisa logo */}
+      {/* Laptop mockup aur footer: pehle jaisa logo */}
       <span
-        className={`relative block aspect-[829/643] shrink-0 overflow-hidden rounded-lg bg-[#f7f7f7] ${large ? "h-32 sm:h-36" : "h-16 [header_&]:max-[899px]:hidden [header_&]:min-[1024px]:hidden"}`}
+        className={`relative block aspect-[829/643] shrink-0 overflow-hidden rounded-lg bg-[#f7f7f7] ${large ? "h-32 sm:h-36" : "h-16 [header_&]:hidden"}`}
       >
         <img
           src={SRC}
@@ -33,18 +18,20 @@ export default function Logo({ large = false }) {
         />
       </span>
 
-      {/* Header: S mark aur naam side by side (mobile par beech mein, laptop par left) */}
+      {/* Header: S logo alag, naam alag (phone par beech mein, laptop par left) */}
       {!large && (
-        <span className="hidden h-11! items-center gap-1.5 rounded-lg bg-[#f7f7f7] px-2 [header_&]:min-[1024px]:flex [header_&]:max-[899px]:flex [header_&]:max-[899px]:absolute [header_&]:max-[899px]:left-1/2 [header_&]:max-[899px]:top-1/2 [header_&]:max-[899px]:-translate-x-1/2 [header_&]:max-[899px]:-translate-y-1/2">
-          <Crop
-            className="aspect-[402/390] h-9"
-            imgClassName="left-[-95.27%] top-[-8.97%] w-[281.09%]"
+        <span className="hidden items-center gap-2 [header_&]:flex [header_&]:max-[899px]:absolute [header_&]:max-[899px]:left-1/2 [header_&]:max-[899px]:top-1/2 [header_&]:max-[899px]:-translate-x-1/2 [header_&]:max-[899px]:-translate-y-1/2">
+          <img
+            src="/images/swametra-mark.png"
+            alt=""
+            width="402"
+            height="390"
+            className="h-12 w-auto shrink-0"
           />
-          <Crop
-            alt={ALT}
-            className="aspect-[813/170] h-7"
-            imgClassName="left-[-20.3%] top-[-252.94%] w-[138.99%]"
-          />
+          <span className="flex flex-col whitespace-nowrap leading-none min-[900px]:max-[1023px]:sr-only">
+            <span className="text-[22px] font-semibold text-white">Swametra</span>
+            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.26em] text-white">Technologies</span>
+          </span>
         </span>
       )}
     </>
