@@ -1,4 +1,5 @@
 import { useId } from "react";
+import SiteflowDashboard from "./SiteflowDashboard";
 import { ArrowLeftRight, Database, FileText, LayoutDashboard, Package, Ruler, ShoppingCart, Wallet } from "lucide-react";
 
 // Har project ka apna rang, icon aur chart
@@ -35,6 +36,9 @@ export default function DashboardMockup({ project }) {
   const theme = themes[project.scene] ?? themes.construction;
   const icons = theme.icons;
   const modules = project.modules.slice(0, 4);
+
+  // Siteflow ke liye asli ERP jaisa dashboard
+  if (project.scene === "construction") return <SiteflowDashboard />;
 
   return (
     <figure className="@container relative h-full overflow-hidden bg-[#040d2e] text-white">

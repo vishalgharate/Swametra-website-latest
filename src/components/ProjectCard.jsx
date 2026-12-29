@@ -5,7 +5,7 @@ import DashboardMockup from "./DashboardMockup";
 export default function ProjectCard({ project }) {
   return (
     <article className="card-glow flex flex-col overflow-hidden hover:-translate-y-1 hover:border-brand-orange">
-      <div className="h-40">
+      <div className="aspect-[16/10]">
         {project.screenshots[0] ? (
           <img src={project.screenshots[0]} alt={`${project.title} screen`} className="h-full w-full object-cover object-top" />
         ) : (
